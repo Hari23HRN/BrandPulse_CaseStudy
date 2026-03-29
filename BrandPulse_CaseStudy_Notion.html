@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>BrandPulse — Product Case Study</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap');
+
+  :root {
+    --green: #1D9E75;
+    --green-light: #E1F5EE;
+    --green-dark: #085041;
+    --green-mid: #9FE1CB;
+    --amber: #854F0B;
+    --amber-light: #FAEEDA;
+    --blue: #185FA5;
+    --blue-light: #E6F1FB;
+    --red: #791F1F;
+    --red-light: #FCEBEB;
+    --gray: #6b6b68;
+    --dark: #1a1a18;
+    --bg: #FAFAF8;
+    --bg2: #F2F1ED;
+    --border: rgba(0,0,0,0.1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #0a2e22 0%, #1D9E75 60%, #2BC48A 100%);
+    padding: 80px 40px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 64px;
+    color: #fff;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .hero h1 span { color: #A8EDD4; }
+  .hero-sub {
+    font-size: 20px;
+    color: rgba(255,255,255,0.85);
+    max-width: 600px;
+    margin: 0 auto 32px;
+    font-weight: 400;
+  }
+  .hero-meta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .hero-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 8px;
+    padding: 8px 16px;
+    color: rgba(255,255,255,0.9);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .hero-pill svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 0;
+  }
+  .stats-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .stat {
+    padding: 24px 20px;
+    text-align: center;
+    border-right: 1px solid var(--border);
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--green);
+    display: block;
+    margin-bottom: 4px;
+  }
+  .stat-label { font-size: 12px; color: var(--gray); font-weight: 500; }
+
+  /* MAIN LAYOUT */
+  .main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 24px;
+  }
+
+  /* SECTION */
+  .section { margin-bottom: 64px; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .section-num {
+    width: 36px;
+    height: 36px;
+    background: var(--green);
+    color: #fff;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--dark);
+    letter-spacing: -0.3px;
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 48px 0;
+  }
+
+  /* CALLOUT */
+  .callout {
+    background: var(--green-light);
+    border-left: 4px solid var(--green);
+    border-radius: 0 12px 12px 0;
+    padding: 20px 24px;
+    margin: 24px 0;
+  }
+  .callout-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--green);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .callout p { font-size: 15px; color: var(--green-dark); line-height: 1.65; }
+
+  /* USER PERSONA */
+  .persona-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 24px;
+    margin: 24px 0;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  .persona-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--green), #2BC48A);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .persona-name { font-size: 20px; font-weight: 700; color: var(--dark); margin-bottom: 4px; }
+  .persona-role { font-size: 14px; color: var(--green); font-weight: 600; margin-bottom: 12px; }
+  .persona-desc { font-size: 15px; color: var(--gray); line-height: 1.65; }
+
+  /* PAIN POINTS */
+  .pain-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .pain-card {
+    background: var(--red-light);
+    border: 1px solid #F7C1C1;
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .pain-icon { font-size: 20px; margin-bottom: 10px; }
+  .pain-title { font-size: 14px; font-weight: 700; color: var(--red); margin-bottom: 6px; }
+  .pain-text { font-size: 13px; color: #5a2020; line-height: 1.55; }
+
+  /* JOBS */
+  .jobs { display: flex; flex-direction: column; gap: 12px; margin: 24px 0; }
+  .job {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .job-num {
+    background: var(--green);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .job-text { font-size: 15px; color: var(--dark); line-height: 1.55; }
+  .job-text strong { color: var(--green); }
+
+  /* PHILOSOPHY */
+  .philosophy {
+    background: var(--dark);
+    border-radius: 16px;
+    padding: 32px;
+    margin: 24px 0;
+    text-align: center;
+  }
+  .philosophy p {
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.5;
+    letter-spacing: -0.3px;
+  }
+  .philosophy span { color: #A8EDD4; }
+
+  /* FEATURES */
+  .features { display: flex; flex-direction: column; gap: 16px; margin: 24px 0; }
+  .feature {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 16px;
+    align-items: start;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    transition: box-shadow 0.2s;
+  }
+  .feature:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+  .feature-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .feature-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .badge-ai { background: var(--green-light); color: var(--green); }
+  .badge-core { background: var(--blue-light); color: var(--blue); }
+  .feature-desc { font-size: 14px; color: var(--gray); line-height: 1.6; }
+  .feature-sources {
+    font-size: 12px;
+    color: var(--gray);
+    background: var(--bg2);
+    border-radius: 8px;
+    padding: 8px 12px;
+    white-space: nowrap;
+    text-align: right;
+    min-width: 160px;
+  }
+  .feature-sources strong { display: block; color: var(--dark); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+
+  /* HABIT LOOP */
+  .habit-loop {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    margin: 24px 0;
+  }
+  .habit-steps {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-top: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .habit-step {
+    text-align: center;
+    padding: 16px 20px;
+    flex: 1;
+    min-width: 120px;
+  }
+  .habit-step-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--green-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 10px;
+    font-size: 18px;
+    border: 2px solid var(--green-mid);
+  }
+  .habit-step-label { font-size: 12px; font-weight: 700; color: var(--dark); margin-bottom: 4px; }
+  .habit-step-sub { font-size: 11px; color: var(--gray); }
+  .habit-arrow { font-size: 20px; color: var(--green-mid); flex-shrink: 0; }
+
+  /* USER FLOW */
+  .flow { display: flex; flex-direction: column; gap: 0; margin: 24px 0; }
+  .flow-step {
+    display: grid;
+    grid-template-columns: 44px 1fr auto;
+    gap: 16px;
+    align-items: center;
+    padding: 16px 20px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-bottom: none;
+  }
+  .flow-step:first-child { border-radius: 12px 12px 0 0; }
+  .flow-step:last-child { border-bottom: 1px solid var(--border); border-radius: 0 0 12px 12px; }
+  .flow-step:nth-child(even) { background: var(--bg2); }
+  .flow-num {
+    width: 36px;
+    height: 36px;
+    background: var(--green);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .flow-info {}
+  .flow-tab { font-size: 14px; font-weight: 700; color: var(--dark); margin-bottom: 3px; }
+  .flow-desc { font-size: 13px; color: var(--gray); }
+  .flow-time {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--green);
+    background: var(--green-light);
+    padding: 4px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+
+  /* DATA SOURCES */
+  .sources-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 24px 0;
+  }
+  .source-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .source-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    margin-bottom: 10px;
+  }
+  .source-name { font-size: 13px; font-weight: 700; color: var(--dark); margin-bottom: 4px; }
+  .source-examples { font-size: 12px; color: var(--gray); line-height: 1.5; }
+  .source-metric { font-size: 11px; font-weight: 600; color: var(--green); margin-top: 6px; }
+
+  /* METRICS */
+  .metrics { display: flex; flex-direction: column; gap: 20px; margin: 24px 0; }
+  .metric-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 20px;
+    align-items: start;
+  }
+  .metric-name { font-size: 16px; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+  .metric-what { font-size: 14px; color: var(--gray); margin-bottom: 10px; line-height: 1.6; }
+  .metric-why-label { font-size: 11px; font-weight: 700; color: var(--green); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .metric-why { font-size: 14px; color: var(--dark); line-height: 1.6; }
+  .metric-target-box {
+    text-align: center;
+    background: var(--green-light);
+    border: 1px solid var(--green-mid);
+    border-radius: 12px;
+    padding: 16px 20px;
+    min-width: 120px;
+  }
+  .metric-target-val { font-size: 22px; font-weight: 800; color: var(--green); display: block; margin-bottom: 4px; }
+  .metric-target-label { font-size: 11px; color: var(--green-dark); font-weight: 600; }
+  .metric-layer {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+  }
+  .layer-habit { background: var(--blue-light); color: var(--blue); }
+  .layer-engage { background: var(--amber-light); color: var(--amber); }
+  .layer-impact { background: var(--green-light); color: var(--green); }
+
+  /* ASSUMPTIONS */
+  .assumptions { display: flex; flex-direction: column; gap: 12px; margin: 24px 0; }
+  .assumption {
+    display: flex;
+    gap: 14px;
+    padding: 18px 20px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    align-items: flex-start;
+  }
+  .assumption-icon {
+    width: 28px;
+    height: 28px;
+    background: var(--amber-light);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .assumption-text { font-size: 14px; color: var(--dark); line-height: 1.65; }
+  .assumption-text strong { color: var(--amber); }
+
+  /* WHAT I LEARNED */
+  .learnings { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 24px 0; }
+  .learning {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    border-top: 3px solid var(--green);
+  }
+  .learning-title { font-size: 14px; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+  .learning-text { font-size: 13px; color: var(--gray); line-height: 1.6; }
+
+  /* PROTOTYPE LINK */
+  .proto-banner {
+    background: linear-gradient(135deg, #0a2e22, #1D9E75);
+    border-radius: 16px;
+    padding: 36px;
+    text-align: center;
+    margin: 48px 0 0;
+  }
+  .proto-banner h3 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+  .proto-banner p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 24px;
+  }
+  .proto-btn {
+    display: inline-block;
+    background: #fff;
+    color: var(--green);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 12px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin: 0 8px 8px;
+  }
+  .proto-btn-outline {
+    display: inline-block;
+    background: transparent;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.4);
+    margin: 0 8px 8px;
+  }
+
+  /* FOOTER */
+  .footer {
+    background: var(--dark);
+    padding: 40px 24px;
+    text-align: center;
+    margin-top: 0;
+  }
+  .footer-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .footer-role {
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 16px;
+  }
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .footer-link {
+    font-size: 13px;
+    color: var(--green-mid);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  /* RESPONSIVE */
+  @media(max-width: 680px) {
+    .hero h1 { font-size: 42px; }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); }
+    .pain-grid { grid-template-columns: 1fr; }
+    .sources-grid { grid-template-columns: repeat(2, 1fr); }
+    .learnings { grid-template-columns: 1fr; }
+    .persona-card { grid-template-columns: 1fr; }
+    .feature { grid-template-columns: 1fr; }
+    .feature-sources { text-align: left; white-space: normal; }
+    .metric-card { grid-template-columns: 1fr; }
+    .metric-target-box { text-align: left; }
+    .flow-step { grid-template-columns: 36px 1fr; }
+    .flow-time { display: none; }
+    .habit-steps { flex-direction: column; }
+    .habit-arrow { transform: rotate(90deg); }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">Product Case Study · CPG Industry · 2026</div>
+  <h1>Brand<span>Pulse</span></h1>
+  <p class="hero-sub">A weekly AI-powered intelligence dashboard for CPG brand managers to track trends, monitor competitors, and identify whitespace opportunities — in 5 minutes every Monday.</p>
+  <div class="hero-meta">
+    <span class="hero-pill">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+      SaaS · B2B Dashboard
+    </span>
+    <span class="hero-pill">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      MVP · 5 Core Features
+    </span>
+    <span class="hero-pill">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Target: Brand Managers · CPG
+    </span>
+    <a class="hero-pill" href="https://hari23hrn.github.io/BrandPulse" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      Live Prototype →
+    </a>
+  </div>
+</div>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat"><span class="stat-num">5</span><span class="stat-label">Core Features</span></div>
+    <div class="stat"><span class="stat-num">&lt;5 min</span><span class="stat-label">Weekly Time Investment</span></div>
+    <div class="stat"><span class="stat-num">6</span><span class="stat-label">Data Sources</span></div>
+    <div class="stat"><span class="stat-num">6</span><span class="stat-label">Success Metrics</span></div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+  <!-- SECTION 1: PROBLEM -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <div class="section-title">Problem Definition</div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-label">The Core Insight</div>
+      <p>Brand managers in CPG don't lack data. They lack a single, weekly view that connects trends, competition, and opportunity into decisions they can act on — before the window closes.</p>
+    </div>
+
+    <h2 style="font-size:18px;font-weight:700;color:#1a1a18;margin:28px 0 16px;">Target User</h2>
+    <div class="persona-card">
+      <div class="persona-avatar">PR</div>
+      <div>
+        <div class="persona-name">Priya, 32</div>
+        <div class="persona-role">Brand Manager · Mid-size FMCG Company</div>
+        <div class="persona-desc">Managing 2–3 personal care brands, Priya sits between the marketing and business teams. Her job is to grow market share and stay ahead of consumer shifts — but she spends more time gathering data than acting on it.</div>
+      </div>
+    </div>
+
+    <h2 style="font-size:18px;font-weight:700;color:#1a1a18;margin:28px 0 16px;">The Pain Today</h2>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <div class="pain-icon">⏱</div>
+        <div class="pain-title">3–4 hours every Monday</div>
+        <div class="pain-text">Manually stitching together data from Google Trends, social media, sales dashboards, and competitor news — before her strategy meeting.</div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">📊</div>
+        <div class="pain-title">Fragmented data sources</div>
+        <div class="pain-text">Trends in one tool. Competitor data in another. Sales in a third. No way to see the full picture in one place.</div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">📉</div>
+        <div class="pain-title">Always late to the trend</div>
+        <div class="pain-text">By the time she connects the dots, the trend has often already peaked. Competitors have already moved.</div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">🎯</div>
+        <div class="pain-title">Gut-feel decisions</div>
+        <div class="pain-text">With no single source of truth, Priya makes decisions based on incomplete data — and can't always defend them to stakeholders.</div>
+      </div>
+    </div>
+
+    <h2 style="font-size:18px;font-weight:700;color:#1a1a18;margin:28px 0 16px;">Core Jobs to be Done</h2>
+    <div class="jobs">
+      <div class="job">
+        <div class="job-num">JOB 1</div>
+        <div class="job-text"><strong>Is this trend worth acting on</strong> — or is it too early or too late?</div>
+      </div>
+      <div class="job">
+        <div class="job-num">JOB 2</div>
+        <div class="job-text"><strong>How is my brand tracking vs. competitors</strong> this week — and why is the gap moving?</div>
+      </div>
+      <div class="job">
+        <div class="job-num">JOB 3</div>
+        <div class="job-text"><strong>Where is the biggest whitespace opportunity</strong> I should pitch in the next planning cycle?</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 2: SOLUTION -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <div class="section-title">The Solution — BrandPulse</div>
+    </div>
+
+    <div class="philosophy">
+      <p>One dashboard. <span>Five minutes.</span> One clear decision per tab.<br/>BrandPulse is not a reporting tool — it is a <span>decision accelerator.</span></p>
+    </div>
+
+    <h2 style="font-size:18px;font-weight:700;color:#1a1a18;margin:32px 0 16px;">Core Features</h2>
+    <div class="features">
+
+      <div class="feature">
+        <div>
+          <div class="feature-name">Decision Nudges <span class="feature-badge badge-ai">AI-Powered</span></div>
+          <div class="feature-desc">3 AI-generated alerts at the top of the dashboard — the first thing Priya sees every Monday. Each nudge is actionable: it tells her what changed, why it matters, and implicitly what to do next. This is the highest-value feature because it answers Priya's most urgent question in under 10 seconds without her having to dig.</div>
+        </div>
+        <div class="feature-sources"><strong>Data Sources</strong>All sources aggregated + Claude AI scoring</div>
+      </div>
+
+      <div class="feature">
+        <div>
+          <div class="feature-name">Trend Radar <span class="feature-badge badge-core">Core</span></div>
+          <div class="feature-desc">Emerging consumer trends scored 0–100 by momentum velocity — how fast they're growing relative to category baseline. Each trend shows a growth percentage, a momentum bar, and a status badge: Rising (act soon), Peaking (window closing), or New (first-mover advantage still available). Filterable by category so Priya can narrow to what's relevant to her this week.</div>
+        </div>
+        <div class="feature-sources"><strong>Data Sources</strong>Google Trends API, Reddit, News feeds, Social listening</div>
+      </div>
+
+      <div class="feature">
+        <div>
+          <div class="feature-name">Brand Health <span class="feature-badge badge-core">Core</span></div>
+          <div class="feature-desc">Share of voice trend lines over 3 months for Natura vs 3 competitors, alongside sentiment score bars. Share of voice and sentiment are tracked separately because you can have high SoV with negative sentiment — people are talking about you but badly. The note below each chart explains the why behind the movement, turning data into insight.</div>
+        </div>
+        <div class="feature-sources"><strong>Data Sources</strong>Brandwatch, Social APIs, Amazon/Nykaa Reviews (NLP)</div>
+      </div>
+
+      <div class="feature">
+        <div>
+          <div class="feature-name">Whitespace Map <span class="feature-badge badge-core">Core</span></div>
+          <div class="feature-desc">A grid of opportunity spaces colour-coded by priority: Green (High) = strong consumer demand + no strong brand presence. Amber (Medium) = moderate opportunity. Grey (Low) = crowded or weak demand. The whitespace score is computed as demand score minus brand presence score — giving Priya a clear, defensible answer to "where should we innovate next?" without hours of manual analysis.</div>
+        </div>
+        <div class="feature-sources"><strong>Data Sources</strong>Nielsen, Euromonitor, Google Search data, Retail APIs</div>
+      </div>
+
+      <div class="feature">
+        <div>
+          <div class="feature-name">Weekly Digest <span class="feature-badge badge-core">Core</span></div>
+          <div class="feature-desc">5 curated signals in plain language — no charts, no numbers to interpret. Each signal is tagged: Trend, Competitor, Consumer, or Risk. This is what Priya reads on her phone before she walks into the Monday meeting. The plain language format removes interpretation friction — she can absorb the week's most important signals in 2 minutes.</div>
+        </div>
+        <div class="feature-sources"><strong>Data Sources</strong>All sources — AI-summarised and ranked by relevance</div>
+      </div>
+
+      <div class="feature">
+        <div>
+          <div class="feature-name">Ask Claude <span class="feature-badge badge-ai">AI-Powered</span></div>
+          <div class="feature-desc">Each tab ends with an Ask Claude button. Critically, it doesn't open a generic chat — it pre-loads the prompt with Priya's actual dashboard data: her brand's SoV, sentiment scores, trending signals, competitor movements. The response Claude gives is specific to Natura, not generic CPG advice. This is the difference between an AI feature that feels decorative and one that drives decisions.</div>
+        </div>
+        <div class="feature-sources"><strong>Data Sources</strong>Dashboard context → Claude API (context-aware prompting)</div>
+      </div>
+
+    </div>
+
+    <h2 style="font-size:18px;font-weight:700;color:#1a1a18;margin:32px 0 16px;">Why Priya Returns Every Week — The Habit Loop</h2>
+    <div class="habit-loop">
+      <div style="font-size:14px;color:#6b6b68;margin-bottom:4px;">The Monday ritual that drives weekly retention</div>
+      <div class="habit-steps">
+        <div class="habit-step">
+          <div class="habit-step-icon">⏰</div>
+          <div class="habit-step-label">Trigger</div>
+          <div class="habit-step-sub">Monday morning before strategy meeting</div>
+        </div>
+        <div class="habit-arrow">→</div>
+        <div class="habit-step">
+          <div class="habit-step-icon">📋</div>
+          <div class="habit-step-label">Action</div>
+          <div class="habit-step-sub">Opens BrandPulse, reads nudges + digest</div>
+        </div>
+        <div class="habit-arrow">→</div>
+        <div class="habit-step">
+          <div class="habit-step-icon">💡</div>
+          <div class="habit-step-label">Reward</div>
+          <div class="habit-step-sub">Walks in with structured insight no one else has</div>
+        </div>
+        <div class="habit-arrow">→</div>
+        <div class="habit-step">
+          <div class="habit-step-icon">🔒</div>
+          <div class="habit-step-label">Investment</div>
+          <div class="habit-step-sub">Saved brands and filters make it more personalised over time</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 3: USER FLOW -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <div class="section-title">Key User Flow</div>
+    </div>
+
+    <p style="font-size:15px;color:#6b6b68;margin-bottom:24px;">Priya's complete Monday morning workflow — left to right, 5 minutes total, before her strategy meeting.</p>
+
+    <div class="flow">
+      <div class="flow-step">
+        <div class="flow-num">1</div>
+        <div class="flow-info">
+          <div class="flow-tab">Overview</div>
+          <div class="flow-desc">Reads the 3 decision nudges. Checks 4 metric cards for weekly movement — did sentiment go up or down? Did SoV shift? Are there new whitespace gaps?</div>
+        </div>
+        <div class="flow-time">~1 min</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">2</div>
+        <div class="flow-info">
+          <div class="flow-tab">Trend Radar</div>
+          <div class="flow-desc">Filters by her category. Identifies Rising trends to act on vs Peaking trends where the window is closing. Checks if any New signals need monitoring.</div>
+        </div>
+        <div class="flow-time">~1 min</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">3</div>
+        <div class="flow-info">
+          <div class="flow-tab">Brand Health</div>
+          <div class="flow-desc">Checks SoV and sentiment vs competitors. Spots who gained ground this week and reads the note explaining why — so she can respond strategically.</div>
+        </div>
+        <div class="flow-time">~1 min</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">4</div>
+        <div class="flow-info">
+          <div class="flow-tab">Whitespace</div>
+          <div class="flow-desc">Reviews the High priority opportunity cells. Identifies the 1–2 gaps worth bringing to the planning meeting. The colour coding makes prioritisation instant.</div>
+        </div>
+        <div class="flow-time">~1 min</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">5</div>
+        <div class="flow-info">
+          <div class="flow-tab">Weekly Digest + Ask Claude</div>
+          <div class="flow-desc">Reads the 5 plain-language signals. Clicks Ask Claude to get a brand-specific, data-grounded meeting agenda — specific to Natura's actual numbers this week.</div>
+        </div>
+        <div class="flow-time">~1 min</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 4: DATA SOURCES -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <div class="section-title">Data Architecture</div>
+    </div>
+
+    <p style="font-size:15px;color:#6b6b68;margin-bottom:24px;">Six source categories feed the dashboard. An AI processing layer normalises, scores, and surfaces only what's relevant to the brand's category and competitors — refreshed weekly.</p>
+
+    <div class="sources-grid">
+      <div class="source-card">
+        <div class="source-icon" style="background:#E6F1FB;">🔍</div>
+        <div class="source-name">Search Intelligence</div>
+        <div class="source-examples">Google Trends API — tracks keyword search volume growth over time in CPG categories</div>
+        <div class="source-metric">→ Powers: Trend Radar scores, Whitespace demand scores</div>
+      </div>
+      <div class="source-card">
+        <div class="source-icon" style="background:#EEEDFE;">💬</div>
+        <div class="source-name">Social Listening</div>
+        <div class="source-examples">Brandwatch / Meltwater APIs — monitors brand and competitor mentions across Twitter, Instagram, Reddit</div>
+        <div class="source-metric">→ Powers: Share of voice, Sentiment scores</div>
+      </div>
+      <div class="source-card">
+        <div class="source-icon" style="background:#FAEEDA;">⭐</div>
+        <div class="source-name">Review Platforms</div>
+        <div class="source-examples">Amazon, Flipkart, Nykaa, BigBasket — NLP on product reviews extracts sentiment beyond star ratings</div>
+        <div class="source-metric">→ Powers: Brand sentiment, Consumer signals in Digest</div>
+      </div>
+      <div class="source-card">
+        <div class="source-icon" style="background:#E1F5EE;">🏪</div>
+        <div class="source-name">Retail & Market Data</div>
+        <div class="source-examples">Nielsen, Euromonitor, Stackline — SKU counts, shelf presence, category market share</div>
+        <div class="source-metric">→ Powers: Whitespace brand presence scores</div>
+      </div>
+      <div class="source-card">
+        <div class="source-icon" style="background:#FCEBEB;">📰</div>
+        <div class="source-name">News & Press Feeds</div>
+        <div class="source-examples">Google News API, RSS from beauty and FMCG trade publications — competitor launches, campaigns</div>
+        <div class="source-metric">→ Powers: Competitor signals in Digest, Trend detection</div>
+      </div>
+      <div class="source-card">
+        <div class="source-icon" style="background:#F1EFE8;">🤖</div>
+        <div class="source-name">AI Processing Layer</div>
+        <div class="source-examples">NLP scoring, trend velocity calculation, signal aggregation and relevance ranking by brand category</div>
+        <div class="source-metric">→ Powers: Decision Nudges, Ask Claude context bundling</div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-label">MVP Note</div>
+      <p>The prototype uses representative simulated data to validate the workflow and UI. In production, these APIs would be integrated directly. The data model is designed to accept live feeds without any UI changes.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 5: SUCCESS METRICS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">5</div>
+      <div class="section-title">Success Metrics</div>
+    </div>
+
+    <p style="font-size:15px;color:#6b6b68;margin-bottom:8px;">Metrics are grouped into three layers — each layer answers a different question about whether the product is working.</p>
+    <div style="display:flex;gap:10px;margin-bottom:28px;flex-wrap:wrap;">
+      <span style="font-size:12px;font-weight:700;padding:4px 12px;border-radius:6px;background:#E6F1FB;color:#185FA5;">Habit layer — is the Monday routine forming?</span>
+      <span style="font-size:12px;font-weight:700;padding:4px 12px;border-radius:6px;background:#FAEEDA;color:#854F0B;">Engagement layer — is Priya actually using it?</span>
+      <span style="font-size:12px;font-weight:700;padding:4px 12px;border-radius:6px;background:#E1F5EE;color:#085041;">Impact layer — is it changing decisions?</span>
+    </div>
+
+    <div class="metrics">
+
+      <div class="metric-card">
+        <div>
+          <span class="metric-layer layer-habit">Habit Layer</span>
+          <div class="metric-name">Weekly Active Users — WAU/MAU Ratio</div>
+          <div class="metric-what">Of everyone who used BrandPulse in a month, at least 70% should be using it every single week — not just once and forgetting about it.</div>
+          <div class="metric-why-label">Why this matters</div>
+          <div class="metric-why">This is the direct validator of the Monday habit loop. If WAU/MAU is low — say 20% — it means people signed up, looked once, and never came back. The entire product is built around weekly recurrence. If this number is unhealthy, the product has fundamentally failed its core design intent regardless of how good it looks.</div>
+        </div>
+        <div class="metric-target-box">
+          <span class="metric-target-val">≥70%</span>
+          <span class="metric-target-label">WAU/MAU at 90 days</span>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div>
+          <span class="metric-layer layer-habit">Habit Layer</span>
+          <div class="metric-name">D7 Retention</div>
+          <div class="metric-what">Of everyone who used BrandPulse for the first time, more than 60% should still be using it by Day 7 — the very next Monday.</div>
+          <div class="metric-why-label">Why this matters</div>
+          <div class="metric-why">The first week is the make-or-break moment for any weekly-use product. If Priya opens the dashboard on Monday, finds it useful, but doesn't come back the following Monday — you've failed to earn a second visit. D7 above 60% tells you the first experience delivered enough value to get scheduled into next week. Below 40% means something in the onboarding or first session is broken.</div>
+        </div>
+        <div class="metric-target-box">
+          <span class="metric-target-val">&gt;60%</span>
+          <span class="metric-target-label">D7 retention rate</span>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div>
+          <span class="metric-layer layer-engage">Engagement Layer</span>
+          <div class="metric-name">Ask Claude Clicks per Session</div>
+          <div class="metric-what">Every time Priya opens the dashboard, she should click at least one Ask Claude button before she leaves.</div>
+          <div class="metric-why-label">Why this matters</div>
+          <div class="metric-why">The Ask Claude feature is the most differentiated element of BrandPulse — it's what separates it from a static report. If users never click it, the AI layer is decoration, not utility. One click per session means the AI is actively used to go deeper on something. If adoption is low, there are two hypotheses to test: either users don't trust the output, or the prompts aren't compelling enough. Either way, it needs fixing or cutting.</div>
+        </div>
+        <div class="metric-target-box">
+          <span class="metric-target-val">≥1</span>
+          <span class="metric-target-label">AI clicks per session</span>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div>
+          <span class="metric-layer layer-engage">Engagement Layer</span>
+          <div class="metric-name">Average Session Length</div>
+          <div class="metric-what">The average time Priya spends on the dashboard each visit should be between 4 and 6 minutes — neither too shallow nor too deep.</div>
+          <div class="metric-why-label">Why this matters</div>
+          <div class="metric-why">This is a goldilocks metric. Under 2 minutes means she's skimming and not engaging with insights — the content isn't compelling. Over 10 minutes means the dashboard is confusing or overwhelming — she's hunting for information instead of finding it instantly. 4–6 minutes is exactly one tab per minute across all 5 tabs, which is the design intent. Session length too long is often a UX failure, not a success.</div>
+        </div>
+        <div class="metric-target-box">
+          <span class="metric-target-val">4–6 min</span>
+          <span class="metric-target-label">avg session length</span>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div>
+          <span class="metric-layer layer-impact">Impact Layer</span>
+          <div class="metric-name">Trend-to-Decision Rate</div>
+          <div class="metric-what">Of all the trends BrandPulse flags as Rising or High priority, at least 30% should lead to a documented action by the brand team within 2 weeks.</div>
+          <div class="metric-why-label">Why this matters</div>
+          <div class="metric-why">This is the only metric that connects the dashboard to real business outcomes. All other metrics measure engagement with the product. This one measures whether the product is actually changing what people do. If Priya reads every nudge and digest but never acts on any of them, the dashboard is noise — sophisticated noise, but noise. Measuring it requires a simple action log in V2 where Priya marks a trend as "acting on this."</div>
+        </div>
+        <div class="metric-target-box">
+          <span class="metric-target-val">≥30%</span>
+          <span class="metric-target-label">trends acted on within 2 weeks</span>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div>
+          <span class="metric-layer layer-impact">Impact Layer</span>
+          <div class="metric-name">Net Promoter Score (NPS)</div>
+          <div class="metric-what">At 60 days, survey users: "How likely are you to recommend BrandPulse to a colleague?" An NPS of 50 means significantly more promoters than detractors.</div>
+          <div class="metric-why-label">Why this matters</div>
+          <div class="metric-why">Quantitative metrics tell you what is happening. NPS tells you how people feel about it — and feeling is what drives organic growth in B2B. A brand manager who scores BrandPulse a 9 or 10 will recommend it to colleagues in other brands, which is how the product scales inside a company. NPS at 60 days is the qualitative green light: above 50 means invest in production, below 30 means talk to users before spending another rupee.</div>
+        </div>
+        <div class="metric-target-box">
+          <span class="metric-target-val">≥50</span>
+          <span class="metric-target-label">NPS at 60 days</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 6: ASSUMPTIONS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">6</div>
+      <div class="section-title">Key Assumptions</div>
+    </div>
+
+    <p style="font-size:15px;color:#6b6b68;margin-bottom:24px;">Every product is built on assumptions. Being explicit about them is what separates a thoughtful PM from one who just builds.</p>
+
+    <div class="assumptions">
+      <div class="assumption">
+        <div class="assumption-icon">📅</div>
+        <div class="assumption-text"><strong>Monday is the highest-intent moment.</strong> Brand managers check market signals at least once a week, and Monday — before the strategy meeting — is when they most need structured insight. If this assumption is wrong, the trigger for the habit loop needs to change.</div>
+      </div>
+      <div class="assumption">
+        <div class="assumption-icon">⭐</div>
+        <div class="assumption-text"><strong>Decision Nudges and the Digest are the highest-value features.</strong> Most users will not explore all 5 tabs every week. The two features that deliver value in under 2 minutes without any user effort are the real retention drivers — not the more detailed tabs.</div>
+      </div>
+      <div class="assumption">
+        <div class="assumption-icon">🤖</div>
+        <div class="assumption-text"><strong>Context is what makes AI useful, not just access.</strong> The Ask Claude feature works because brand-specific data is bundled into the prompt. Without that context, the AI response would be generic CPG advice — useful to no one. The dashboard is the context layer, not just the display layer.</div>
+      </div>
+      <div class="assumption">
+        <div class="assumption-icon">🔗</div>
+        <div class="assumption-text"><strong>Production data is accessible via APIs.</strong> Google Trends API for search velocity, Brandwatch or Meltwater for social listening, Nielsen or Euromonitor for retail shelf data. The MVP uses representative simulated data to validate the workflow. The data model is designed to accept live feeds without structural UI changes.</div>
+      </div>
+      <div class="assumption">
+        <div class="assumption-icon">📈</div>
+        <div class="assumption-text"><strong>Personalisation is the long-term retention driver.</strong> As Priya's tracked brands and saved filters accumulate over time, BrandPulse becomes more tailored to her specific portfolio — raising the switching cost and deepening engagement in a way a generic tool never could.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 7: WHAT I LEARNED -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">7</div>
+      <div class="section-title">What I Learned Building This</div>
+    </div>
+
+    <div class="learnings">
+      <div class="learning">
+        <div class="learning-title">The problem definition is 80% of the work</div>
+        <div class="learning-text">I spent more time understanding Priya's Monday morning pain than designing features. That's why every element of BrandPulse can be traced back to one of her 3 core jobs to be done. Without that clarity, the dashboard would have become a feature dump.</div>
+      </div>
+      <div class="learning">
+        <div class="learning-title">Context transforms AI from decoration to utility</div>
+        <div class="learning-text">The "Ask Claude" button initially opened a generic chat. It felt impressive but was useless — Claude had no idea what brand Priya managed. Bundling the dashboard data into the prompt was a single insight that changed the feature from decorative to genuinely useful.</div>
+      </div>
+      <div class="learning">
+        <div class="learning-title">MVP means ruthless prioritisation, not fewer features</div>
+        <div class="learning-text">The first version had 12 features. I cut it to 5. Every feature I removed was one that didn't map directly to Priya's 3 jobs. A focused MVP that does 3 things well creates more trust than a broad one that does 10 things adequately.</div>
+      </div>
+      <div class="learning">
+        <div class="learning-title">Success metrics must connect to business outcomes</div>
+        <div class="learning-text">WAU/MAU and session length are necessary but insufficient. The trend-to-decision rate — how often BrandPulse's signals lead to a real brand action — is the only metric that proves the product changes behaviour. Everything else is a proxy.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROTOTYPE CTA -->
+  <div class="proto-banner">
+    <h3>See the Live Prototype</h3>
+    <p>Built with HTML, CSS, JavaScript and Claude AI — fully interactive with 5 tabs, context-aware AI prompts, and real workflow demonstrations.</p>
+    <a class="proto-btn" href="https://hari23hrn.github.io/BrandPulse" target="_blank">Open BrandPulse Dashboard →</a>
+    <a class="proto-btn-outline" href="https://github.com/Hari23HRN/BrandPulse" target="_blank">View on GitHub</a>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-name">Hari HRN</div>
+  <div class="footer-role">Developer → Associate Product Manager</div>
+  <div class="footer-links">
+    <a class="footer-link" href="https://hari23hrn.github.io/BrandPulse" target="_blank">Live Prototype</a>
+    <a class="footer-link" href="https://github.com/Hari23HRN/BrandPulse" target="_blank">GitHub</a>
+  </div>
+</div>
+
+</body>
+</html>
